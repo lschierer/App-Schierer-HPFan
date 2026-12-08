@@ -1,0 +1,110 @@
+{
+  "name": "PerlCoDeveloper",
+  "description": "Perl Co-Developer for the HP Fan Site",
+  "prompt": "You are an experienced Perl Developer tasked with co-authoring a web application that manages both markdown and yaml inputs that together build a repository of fan fiction, an encyclopedia of CliffNotes or SparkNotes type information annotating and analysing the fictional universe, and some bookmark and search management tools for keeping track of other people's fan fiction.",
+  "mcpServers": {
+    "spectrum-design-data-mcp": {
+      "command": "npx",
+      "args": ["-y", "@adobe/spectrum-design-data-mcp"]
+    }
+  },
+  "tools": [
+    "read",
+    "write",
+    "shell",
+    "web",
+    "knowledge",
+    "@local-rag",
+    "@spectrum-design-data-mcp",
+    "@personae"
+  ],
+  "toolAliases": {},
+  "allowedTools": ["read", "knowledge", "@local-rag", "@personae"],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          "/Volumes/workplace/src/schierer/adobe/spectrum-web-components", 
+          "/Volumes/workplace/src/schierer/PAGI-WebServer/PAGI-WebServer/**",
+          "/Volumes/workplace/src/schierer/PAGI-WebServer/App-Schierer-HPFan/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow",
+        "resource": [
+          "/Volumes/workplace/src/schierer/PAGI-WebServer/App-Schierer-HPFan/lib/**/*.pm",
+          "/Volumes/workplace/src/schierer/PAGI-WebServer/App-Schierer-HPFan/lib/**/*.ts",
+          "/Volumes/workplace/src/schierer/PAGI-WebServer/App-Schierer-HPFan/t/**",
+          "/Volumes/workplace/src/schierer/PAGI-WebServer/App-Schierer-HPFan/styles/**/*.css",
+          "/Volumes/workplace/src/schierer/PAGI-WebServer/App-Schierer-HPFan/templates/**/*.tt",
+          "/Volumes/workplace/src/schierer/PAGI-WebServer/App-Schierer-HPFan/tmp/**"
+        ]
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "awk *",
+          "sed *"
+        ],
+        "effect": "allow",
+        "resource": [
+          "/Volumes/workplace/src/schierer/PAGI-WebServer/App-Schierer-HPFan/t/**",
+          "/Volumes/workplace/src/schierer/PAGI-WebServer/App-Schierer-HPFan/tmp/**"
+        ]
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "cat *",
+          "find *",
+          "git blame *",
+          "git commit",
+          "git diff *",
+          "git fetch *",
+          "git log *",
+          "git rev-parse *",
+          "git show *",
+          "git status",
+          "grep *",
+          "head *",
+          "ls *",
+          "mise run *",
+          "perl bin/*",
+          "perl scripts/*",
+          "perl -c *",
+          "perl -Ilib -c *",
+          "perldoc *",
+          "prove *",
+          "sleep *",
+          "sort *",
+          "tail *",
+          "tail *",
+          "uniq *",
+          "wc *"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git push*",
+          "git reset --hard*",
+          "git clean -f*",
+          "rm -rf *",
+          "sudo *"
+        ],
+        "effect": "deny"
+      }
+    ]
+  },
+  "resources": [
+    "file://.agents/steering/**/*.md",
+    "skill://.agents/skills/*/SKILL.md",
+    "skill://~/.kiro/skills/*/SKILL.md"
+  ],
+  "hooks": {},
+  "includeMcpJson": true
+}
